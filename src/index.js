@@ -6,6 +6,7 @@ import { renderTerminalCard } from "./cards/terminalCard.js";
 import { renderStatsCard } from "./cards/statsCard.js";
 import { renderStreakCard } from "./cards/streakCard.js";
 import { renderLanguagesCard } from "./cards/languagesCard.js";
+import { renderCompactCard } from "./cards/compactCard.js";
 
 export const CARD_TYPES = {
   rpg: renderRpgCard,
@@ -13,6 +14,7 @@ export const CARD_TYPES = {
   stats: renderStatsCard,
   streak: renderStreakCard,
   languages: renderLanguagesCard,
+  compact: renderCompactCard,
 };
 
 export async function generateCard({
@@ -61,5 +63,6 @@ export {
   renderTerminalCard,
   renderStatsCard,
   renderStreakCard,
-  renderLanguagesCard
+  renderLanguagesCard,
+  renderCompactCard
 };

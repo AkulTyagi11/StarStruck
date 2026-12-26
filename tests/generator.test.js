@@ -186,3 +186,29 @@ test("Languages Card limits output to the five most-used valid languages", async
   assert.ok(!svg.includes(">Java<"));
   assert.ok(!svg.includes(">Invalid<"));
 });
+
+test("Compact Card combines the RPG rank and formatted stats in one row", async () => {
+  const customStats = { totalStars: 1234, totalCommits: 840, currentStreak: 19 };
+  const rank = calculateRank(customStats);
+  const { svg } = await generateCard({ type: "compact", customStats, theme: "nord" });
+
+  assert.match(svg, /viewBox="0 0 480 50"/);
+  assert.ok(svg.includes(`LVL ${rank.level}`));
+  assert.ok(svg.includes(rank.title));
+  assert.ok(svg.includes(getTheme("nord").primary));
+  assert.ok(svg.includes("Stars: 1.2k"));
+  assert.ok(svg.includes("Commits: 840"));
+  assert.ok(svg.includes("Current streak: 19d"));
+  assert.ok(svg.includes("⚡ StarStruck"));
+});
+
+test("Compact Card reclaims the watermark space and handles missing stats", async () => {
+  const { svg } = await generateCard({ type: "compact", customStats: {}, hideWatermark: true });
+
+  assert.match(svg, /viewBox="0 0 410 50"/);
+  assert.ok(svg.includes("LVL 1"));
+  assert.ok(svg.includes("Stars: 0"));
+  assert.ok(svg.includes("Commits: 0"));
+  assert.ok(svg.includes("Current streak: 0d"));
+  assert.doesNotMatch(svg, /⚡ StarStruck|undefined|NaN/);
+});

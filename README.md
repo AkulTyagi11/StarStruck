@@ -70,6 +70,16 @@ npx starstruck generate -u octocat -c languages -t dracula
 
 ---
 
+### 6. Compact RPG Card
+
+Show your level, rank, stars, commits and current streak on one line alongside your README badges. The card is 50 px tall and 480 px wide, or 410 px wide with `--hide-watermark`.
+
+```bash
+npx starstruck generate -u octocat -c compact -t dracula
+```
+
+---
+
 ## ⚡ Why StarStruck?
 
 Most GitHub profile stat generators rely on shared 3rd-party servers (Vercel/Heroku) that constantly hit rate limits, crash, or suffer from cold-start latency. 
@@ -115,7 +125,7 @@ jobs:
         uses: AkulTyagi/StarStruck@main
         with:
           username: ${{ github.repository_owner }}
-          card: 'all'            # Options: rpg | terminal | stats | streak | languages | all
+          card: 'all'            # Options: rpg | terminal | stats | streak | languages | compact | all
           theme: 'synthwave'     # Options: dracula, synthwave, tokyo-night, catppuccin, nord, matrix, cyberpunk, one-dark, solarized-dark, rose-pine, kanagawa, gruvbox
           output_dir: '.starstruck'
         env:
@@ -161,7 +171,7 @@ npx starstruck demo
 
 ### CLI Flags
 - `-u, --username`: GitHub username *(required)*
-- `-c, --card`: Card type (`rpg` | `terminal` | `stats` | `streak` | `languages`) *(default: rpg)*
+- `-c, --card`: Card type (`rpg` | `terminal` | `stats` | `streak` | `languages` | `compact`) *(default: rpg)*
 - `-t, --theme`: Theme palette *(default: dracula)*
 - `-o, --output`: Custom output path
 - `--hide-watermark`: Remove the subtle StarStruck link
